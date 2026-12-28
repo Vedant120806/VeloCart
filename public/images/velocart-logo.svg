@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 52" fill="none">
+  <defs>
+    <linearGradient id="vcIcon" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="vcWord" x1="56" y1="12" x2="205" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="65%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="44" height="44" rx="13" fill="url(#vcIcon)"/>
+  <path d="M11.5 16L19.8 36H24.6L36 16H30.1L22.8 29.6L17.4 16H11.5Z" fill="#FFFFFF"/>
+  <circle cx="34.2" cy="34.2" r="3.4" fill="#22D3EE"/>
+  <text x="56" y="34" font-family="Space Grotesk, Plus Jakarta Sans, system-ui, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.8" fill="url(#vcWord)">Velocart</text>
+</svg>

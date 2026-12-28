@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      const t = localStorage.getItem('vc_theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.querySelector('meta[name="color-scheme"]').content = t;
+    } catch {}
+  </script>
+  <title>Product Details | Velocart</title>
+  <meta name="description" content="View specifications, wholesale bulk pricing, live discounts, and express delivery availability on Velocart." />
+  <meta name="keywords" content="Velocart product specs, buy online, wholesale discount, express delivery India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="vc-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div id="vc-pdp-root">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="vc-card aspect-square animate-pulse bg-slate-100 dark:bg-slate-900"></div>
+        <div class="space-y-4">
+          <div class="h-8 bg-slate-200 dark:bg-slate-800 rounded-xl w-3/4 animate-pulse"></div>
+          <div class="h-24 bg-slate-200 dark:bg-slate-800 rounded-2xl animate-pulse"></div>
+          <div class="h-12 bg-slate-200 dark:bg-slate-800 rounded-xl w-1/2 animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-20">
+      <h2 class="font-display text-2xl font-extrabold text-slate-900 dark:text-white mb-6">You Might Also Like</h2>
+      <div id="vc-pdp-related" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+  </main>
+
+  <div id="vc-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Follow Modern Web Guidance color-scheme architecture while defaulting to Light */
+:root {
+  color-scheme: light;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#F6F8FC] text-slate-900 dark:bg-[#070B14] dark:text-slate-100 font-sans transition-colors duration-300;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-indigo-500/20 text-indigo-900 dark:bg-indigo-400/30 dark:text-white;
+  }
+}
+
+/* Futuristic Surface Utilities */
+@layer components {
+  .vc-glass {
+    @apply bg-white/80 dark:bg-slate-900/75 backdrop-blur-xl border border-slate-200/70 dark:border-slate-800/80;
+  }
+
+  .vc-card {
+    @apply bg-white dark:bg-[#0D1322] border border-slate-200/80 dark:border-slate-800/90 rounded-2xl shadow-card transition-all duration-300;
+  }
+
+  .vc-card-hover {
+    @apply hover:-translate-y-1 hover:shadow-card-hover hover:border-indigo-300/70 dark:hover:border-indigo-500/50;
+  }
+
+  .vc-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-600 bg-[length:200%_auto] text-white font-semibold px-5 py-2.5 shadow-glow hover:bg-right active:scale-[0.98] transition-all duration-300 disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  .vc-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-semibold px-5 py-2.5 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-slate-800 active:scale-[0.98] transition-all duration-200;
+  }
+
+  .vc-input {
+    @apply w-full rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition-all;
+  }
+
+  .vc-badge-discount {
+    @apply inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-orange-500 text-white text-[11px] font-bold px-2.5 py-0.5 shadow-sm;
+  }
+
+  .vc-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .dark .vc-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(129, 140, 248, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(129, 140, 248, 0.08) 1px, transparent 1px);
+  }
+}
+
+/* Native <dialog> modal polish (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(7, 11, 20, 0.55);
+  backdrop-filter: blur(6px);
+}
+dialog[open] {
+  animation: dialogPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes dialogPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Drawer animation for mobile nav & cart */
+dialog.vc-drawer[open] {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  animation: drawerSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Deferred form validation feedback (:user-invalid per Modern Web Guidance) */
+.field-error-msg {
+  display: none;
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+  color: #dc2626;
+}
+.dark .field-error-msg {
+  color: #f87171;
+}
+:is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+}
+:is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: block;
+}
+:is(input, textarea, select):user-valid:not(:placeholder-shown) {
+  border-color: #059669;
+}
+
+/* Scroll-driven reveal animations with IntersectionObserver fallback */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes vc-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .vc-reveal {
+      animation: vc-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+
+.vc-reveal-fallback {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vc-reveal-fallback.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Rich Blog Article Prose Styling */
+.vc-prose h2 {
+  @apply font-display text-2xl font-bold text-slate-900 dark:text-white mt-9 mb-3 tracking-tight;
+}
+.vc-prose p {
+  @apply text-slate-600 dark:text-slate-300 leading-8 mb-5 text-[16px];
+}
+.vc-prose p.lead {
+  @apply text-lg text-slate-700 dark:text-slate-200 font-medium leading-8 border-l-4 border-indigo-500 pl-5 py-1 bg-indigo-50/60 dark:bg-indigo-950/30 rounded-r-xl;
+}
+.vc-prose ul {
+  @apply list-disc pl-6 space-y-2.5 text-slate-600 dark:text-slate-300 mb-6;
+}
+.vc-prose pre {
+  @apply bg-slate-950 text-indigo-100 rounded-2xl p-5 overflow-x-auto text-sm font-mono mb-6 border border-slate-800 shadow-lg;
+}
+.vc-prose code {
+  @apply font-mono text-[0.88em] px-1.5 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300;
+}
+.vc-prose pre code {
+  @apply bg-transparent text-indigo-100 p-0;
+}
+
+/* Visually hidden helper for live announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Hide scrollbars cleanly for horizontal category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-pulse-soft,
+  .animate-shimmer,
+  .animate-marquee {
+    animation: none !important;
+  }
+}

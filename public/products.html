@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <script>
+    try {
+      const t = localStorage.getItem('vc_theme') === 'dark' ? 'dark' : 'light';
+      document.documentElement.classList.toggle('dark', t === 'dark');
+      document.querySelector('meta[name="color-scheme"]').content = t;
+    } catch {}
+  </script>
+  <title>Shop All Products & Flash Deals | Velocart Marketplace</title>
+  <meta name="description" content="Browse Velocart's complete catalog of electronics, OLED laptops, smartwatches, gaming peripherals, and smart home IoT devices with live discounts and bulk wholesale pricing." />
+  <meta name="keywords" content="buy electronics online, Velocart catalog, flash deals, discounted laptops, wireless headphones, mechanical keyboards, smart home devices" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://velocart.onrender.com/products.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="vc-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">Live Catalog</p>
+        <h1 id="cat-heading" class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Explore Marketplace</h1>
+        <p id="cat-count" class="text-sm text-slate-500 dark:text-slate-400 mt-1">Loading products...</p>
+      </div>
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold cursor-pointer">
+          <input type="checkbox" id="cat-deals-only" class="accent-indigo-600 rounded" />
+          <span>Flash Deals (15%+)</span>
+        </label>
+        <select id="cat-sort" aria-label="Sort products" class="vc-input w-44 py-2 text-xs font-semibold">
+          <option value="featured">Sort: Featured</option>
+          <option value="discount_desc">Highest Discount</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating_desc">Top Rated</option>
+          <option value="newest">Newest Arrivals</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Pills -->
+    <div id="cat-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+
+    <!-- Filter Bar -->
+    <div class="vc-card p-4 mb-8 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <div class="md:col-span-5">
+        <label for="cat-search" class="sr-only">Search catalog</label>
+        <input id="cat-search" type="search" placeholder="Search by product, brand, or category..." class="vc-input text-sm" />
+      </div>
+      <div class="md:col-span-3">
+        <select id="cat-discount" aria-label="Minimum discount" class="vc-input text-xs">
+          <option value="">All Discount Tiers</option>
+          <option value="10">10% Off or more</option>
+          <option value="15">15% Off or more</option>
+          <option value="20">20% Off or more</option>
+          <option value="25">25% Off or more</option>
+        </select>
+      </div>
+      <div class="md:col-span-3 flex flex-col">
+        <div class="flex justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">
+          <span>Max Price</span>
+          <span id="cat-max-price-val">Any Price</span>
+        </div>
+        <input id="cat-max-price" type="range" min="5000" max="120000" step="5000" value="120000" class="accent-indigo-600 w-full" aria-label="Maximum price filter" />
+      </div>
+      <div class="md:col-span-1 flex justify-end">
+        <button type="button" id="cat-clear-all" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline whitespace-nowrap">Clear</button>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="cat-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </main>
+
+  <div id="vc-footer"></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>
